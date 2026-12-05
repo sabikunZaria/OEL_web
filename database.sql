@@ -33,3 +33,8 @@ CREATE TABLE registrations (
     FOREIGN KEY (user_id)  REFERENCES users(id)  ON DELETE CASCADE,
     FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
 );
+
+INSERT INTO events (title, description, venue, start_time, end_time, capacity, created_by)
+VALUES
+('Intro to AI Workshop', 'Hands-on beginner session.', 'Room 301', '2026-12-20 14:00:00', '2026-12-20 16:00:00', 30, (SELECT id FROM users LIMIT 1)),
+('Career Fair 2026', 'Meet recruiters from local companies.', 'Auditorium', '2026-12-20 15:00:00', '2026-12-20 18:00:00', 100, (SELECT id FROM users LIMIT 1));
